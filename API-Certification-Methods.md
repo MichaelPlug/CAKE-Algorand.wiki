@@ -1,11 +1,5 @@
 ## POST /certification/
 
-##### URL
-`/certification/`
-
-##### Method
-`POST`
-
 This method is used to certify the actors involved in a given process. It requires a list of actors and their associated roles, which are sent in the request body in JSON format.
 
 ### Request Parameters
@@ -24,17 +18,17 @@ This method is used to certify the actors involved in a given process. It requir
 
 ### Example Request
 
-```
-POST /certification/
-Content-Type: application/json
+```python
+import requests 
 
-{
-    "actors": ["Alice", "Bob"],
-    "roles": {
-        "Alice": ["Manager"],
-        "Bob": ["Employee"]
-    }
-}
+actors = ['MANUFACTURER', 'SUPPLIER1', 'SUPPLIER2']
+roles = {'MANUFACTURER': ['MANUFACTURER'],
+    'SUPPLIER1': ['SUPPLIER', 'ELECTRONICS'],
+    'SUPPLIER2': ['SUPPLIER', 'MECHANICS']}
+
+input = {'actors': actors, 'roles': roles}
+
+response = requests.post('http://127.0.0.1:8888/certification', json = input)
 ```
 
 ### Example Response
@@ -43,18 +37,10 @@ Content-Type: application/json
 HTTP/1.1 200 OK
 Content-Type: text/plain
 
-"abc123"
+"123456789"
 ``` 
 
-In this example, the `certification()` method takes a POST request to the `/certification/` endpoint. It reads the actors and roles from the request body and passes them to the `Certifier.certify()` method to certify the actors. The method returns the process instance ID of the certification process and a status code of 200 if successful.
-
 ## Method: POST /certification/readpublickey/
-
-##### URL
-`/certification/readpublickey`
-
-##### Method
-`POST`
 
 This method is used to read the public keys of actors involved in a given process. It requires a list containing the actors' names, which is sent in the request body in JSON format.
 
@@ -72,13 +58,16 @@ This method is used to read the public keys of actors involved in a given proces
 
 ### Example Request
 
-```
-POST /certification/readpublickey/
-Content-Type: application/json
+```python
+import requests 
 
-{
-    "actors": ["Alice", "Bob"]
-}
+actors = ['MANUFACTURER', 'SUPPLIER1', 'SUPPLIER2']
+
+input = {'actors': actors}
+
+response = requests.post('http://127.0.0.1:8888/certification/readpublickey',
+    json = input)
+
 ```
 
 ### Example Response
@@ -89,8 +78,6 @@ Content-Type: text/plain
 
 "Public keys read"
 ``` 
-
-In this example, the `read_public_key()` method takes a POST request to the `/certification/readpublickey/` endpoint. It reads the actors' names from the request body and passes them to the `Certifier.read_public_key()` method to read the public keys of actors. The method returns a status code of 200 if successful.
 
 ## Method: GET/POST /certification/skmpublickey/
 
@@ -110,8 +97,10 @@ This method is used to read the public key of the SKM (Secure Key Manager). It d
 
 ### Example Request
 
-```
-GET /certification/skmpublickey/
+```python
+import requests 
+
+response = requests.post('http://127.0.0.1:8888/certification/skmpublickey')
 ```
 
 ### Example Response
@@ -122,10 +111,6 @@ Content-Type: text/plain
 
 "SKM public key read"
 ``` 
-
-In this example, the `skm_public_key()` method takes a GET/POST request to the `/certification/skmpublickey/` endpoint. It calls the `Certifier.skm_public_key()` method to read the public key of the SKM. The method returns a status code of 200 if successful.
-
-We hope this documentation helps you understand how to use these methods in your applications. If you have any questions or feedback, please let us know!
 
 ## Method: POST /certification/attributecertification/
 
@@ -151,16 +136,17 @@ This method is used to certify the attributes of actors involved in a given proc
 
 ### Example Request
 
-```
-POST /certification/attributecertification/
-Content-Type: application/json
+```python
+import requests 
 
-{
-    "roles": {
-        "Alice": ["Manager", "Administrator"],
-        "Bob": ["Employee"]
-    }
-}
+roles = {'MANUFACTURER': ['MANUFACTURER'],
+    'SUPPLIER1': ['SUPPLIER', 'ELECTRONICS'],
+        'SUPPLIER2': ['SUPPLIER', 'MECHANICS']}
+
+input = {'roles': roles}
+
+response = requests.post('http://127.0.0.1:8888/certification/attributecertification',
+    json = input)
 ```
 
 ### Example Response
@@ -169,7 +155,6 @@ Content-Type: application/json
 HTTP/1.1 200 OK
 Content-Type: text/plain
 
-"abc123"
+"123456789"
 ``` 
 
-In this example, the `attribute_certification()` method takes a POST request to the `/certification/attributecertification/` endpoint. It reads the roles from the request body and passes them to the `Certifier.attribute_certification()` method to certify the attributes of actors. The method returns the process instance ID of the certification process and a status code of 200 if successful.
