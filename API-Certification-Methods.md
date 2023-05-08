@@ -1,11 +1,9 @@
-# API Certification Methods
-
 ## POST /certification/
 
-### URL
+##### URL
 `/certification/`
 
-#### Method
+##### Method
 `POST`
 
 This method is used to certify the actors involved in a given process. It requires a list of actors and their associated roles, which are sent in the request body in JSON format.
@@ -52,10 +50,10 @@ In this example, the `certification()` method takes a POST request to the `/cert
 
 ## Method: POST /certification/readpublickey/
 
-### URL
+##### URL
 `/certification/readpublickey`
 
-#### Method
+##### Method
 `POST`
 
 This method is used to read the public keys of actors involved in a given process. It requires a list containing the actors' names, which is sent in the request body in JSON format.
@@ -96,10 +94,10 @@ In this example, the `read_public_key()` method takes a POST request to the `/ce
 
 ## Method: GET/POST /certification/skmpublickey/
 
-### URL
+##### URL
 `/certification/skmpublickey`
 
-#### Method
+##### Method
 `POST`
 
 This method is used to read the public key of the SKM (Secure Key Manager). It does not require any parameters.
@@ -131,10 +129,10 @@ We hope this documentation helps you understand how to use these methods in your
 
 ## Method: POST /certification/attributecertification/
 
-### URL
+##### URL
 `/certification/attributecertification/`
 
-#### Method
+##### Method
 `POST`
 This method is used to certify the attributes of actors involved in a given process. It requires a dictionary containing the roles associated with each actor, which is sent in the request body in JSON format.
 
