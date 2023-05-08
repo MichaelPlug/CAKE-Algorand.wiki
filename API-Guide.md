@@ -1,4 +1,3 @@
-## API Guide
 CAKE also has an API to manage its interaction, this section describes its structure and use.
 
 ### Requirement
