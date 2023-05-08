@@ -3,7 +3,7 @@
 * [**Quickstart**](https://github.com/MichaelPlug/CAKE-Algorand/wiki/Quickstart)
 * Run API
 * API
-   * Create a new process
+   * [**Create a new process**](https://github.com/MichaelPlug/CAKE-Algorand/wiki/API-Certification-Methods)
    * Interact with SDM server
    * Interact with SKM server
    * API Methods
