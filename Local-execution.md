@@ -1,6 +1,4 @@
-## Guide
- 
-### Docker execution
+ ### Docker execution
 There are two ways to run the system. The first one is to download the corresponding Docker Image for the Algorand implementation stored at the [Docker Hub](https://hub.docker.com/repository/docker/apwbs/cake/general).
 
 Otherwise, it is (strongly) recommended to install Docker and create a new image running Ubuntu 18.04 and then start one
