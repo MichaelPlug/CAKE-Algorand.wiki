@@ -12,7 +12,7 @@ other instances. Using `docker exec` you can open as many independent containers
 
 ### Set enviroments
 Before deploying the contracts it is necessary to create the private and public keys necessary for the process in the .`env` file, together with the network access TOKEN information. You can generate and copy a token on [PureStake](https://developer.purestake.io/).
-Then, open .env with an editor and compile it saving your token as 'ALGOD_TOKEN' and a link to the testnet api as 'ALGOD_ADDRESS, like in the example.
+Then, open .env with an editor and compile it saving your token as 'ALGOD_TOKEN' and a link to the testnet api as 'ALGOD_ADDRESS', like in the example.
 
 ```python
 ALGOD_TOKEN = 'YOUR_TOKEN_HERE'
