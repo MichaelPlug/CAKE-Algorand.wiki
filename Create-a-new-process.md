@@ -9,7 +9,6 @@ Using the API it is possible to read the keys of the skm server actors, and assi
 It is necessary to define a list with the names of the actors, remember that the name must be the same used inside the env when the address and public key of the actor are specified.
 In addition to a list of strings with the actors involved, a dictionary must be defined that associates the roles assigned to the actors involved. Each actor can have multiple roles, and each role can be assigned multiple times.
 These two data structures will have to be inserted in a dictionary, with 'actors' and 'roles' as keys respectively, and given as input as in the following example during the request to the api server.
-
 ```python
     import requests 
 
@@ -23,8 +22,13 @@ These two data structures will have to be inserted in a dictionary, with 'actors
     response = requests.post('http://127.0.0.1:8888/certification', json = input)
 
 ```
-This method return as response the process, to access to this value you can use `response.text`. This value has to be stored on the .env.
-At the end of this run, you have to lunch the SDM and SKM servers using `python3 sdm_server.py` and `python3 skm_server.py`.
+
+The response of the request made to the server consists of the generated process instance id.
+Using the library the example can be achieved with the following line of code:
+
+```python
+    response.text
+```
 
 This request can be divided in the following three different requests to the api server, like in the following three subsections. For a correct functioning it is necessary to carry out these operations in the proposed order.
 
@@ -75,5 +79,8 @@ This dictionary will have to be inserted in a dictionary, with 'roles' as key, a
 
 ```
 
-This method return as response the process, to access to this value you can use `response.text`. This value has to be stored on the .env.
-At the end of this run, you have to lunch the SDM and SKM servers using `python3 sdm_server.py` and `python3 skm_server.py`.
+The response of the request made to the server consists of the generated process instance id.
+Using the library the example can be achieved with the following line of code:
+```python
+    response.text
+```
