@@ -1,3 +1,8 @@
+1. [POST /certification/](#post-certification)
+2. [POST /certification/readpublickey/](#post-certificationreadpublickey)
+3. [POST /certification/skmpublickey/](#post-certificationskmpublickey)
+4. [POST /certification/attributecertification/](#post-certificationattributecertification)
+
 ## POST /certification/
 
 This method is used to certify the actors involved in a given process. It requires a list of actors and their associated roles, which are sent in the request body in JSON format.
@@ -21,10 +26,9 @@ This method is used to certify the actors involved in a given process. It requir
 ```python
 import requests 
 
-actors = ['MANUFACTURER', 'SUPPLIER1', 'SUPPLIER2']
-roles = {'MANUFACTURER': ['MANUFACTURER'],
-    'SUPPLIER1': ['SUPPLIER', 'ELECTRONICS'],
-    'SUPPLIER2': ['SUPPLIER', 'MECHANICS']}
+actors = ['ALICE', 'BOB']
+roles = {'ALICE': ['MANUFACTURER', 'ELECTRONICS', 'SUPERVISOR'],
+    'BOB': ['SUPPLIER', 'ELECTRONICS']}
 
 input = {'actors': actors, 'roles': roles}
 
@@ -61,7 +65,7 @@ This method is used to read the public keys of actors involved in a given proces
 ```python
 import requests 
 
-actors = ['MANUFACTURER', 'SUPPLIER1', 'SUPPLIER2']
+actors = ['ALICE', 'BOB']
 
 input = {'actors': actors}
 
@@ -128,9 +132,8 @@ This method is used to certify the attributes of actors involved in a given proc
 ```python
 import requests 
 
-roles = {'MANUFACTURER': ['MANUFACTURER'],
-    'SUPPLIER1': ['SUPPLIER', 'ELECTRONICS'],
-        'SUPPLIER2': ['SUPPLIER', 'MECHANICS']}
+roles = {'ALICE': ['MANUFACTURER', 'ELECTRONICS', 'SUPERVISOR'],
+    'BOB': ['SUPPLIER', 'ELECTRONICS']}
 
 input = {'roles': roles}
 
