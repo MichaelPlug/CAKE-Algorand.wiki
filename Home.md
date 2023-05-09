@@ -6,10 +6,10 @@ for the Ethereum and Algorand implementation of the CAKE approach.
 
 This GitHub Wiki contains the following pages:
 * [**Home**](https://github.com/MichaelPlug/CAKE-Algorand/wiki): This page.
-* [**Requirements**](https://github.com/MichaelPlug/CAKE-Algorand/wiki/Requirements): Requirements to run CAKE.
-* [**Run CAKE locally**](https://github.com/MichaelPlug/CAKE-Algorand/wiki/Run-CAKE-locally): How to run CAKE locally, without use an API.
-* [**Run CAKE API**](https://github.com/MichaelPlug/CAKE-Algorand/wiki/Run-CAKE-API): How to run CAKE-API
-* [**Interact using API**](https://github.com/MichaelPlug/CAKE-Algorand/wiki/Interact-using-CAKE-API): How to interact with CAKE-API
+* [**Requirements**](https://github.com/MichaelPlug/CAKE-Algorand/wiki/Requirements): A description of the requirements to run CAKE, from the docker execution to the .env file configuration.
+* [**Run CAKE locally**](https://github.com/MichaelPlug/CAKE-Algorand/wiki/Run-CAKE-locally): A step-by-step guide to run CAKE locally.
+* [**Run CAKE API**](https://github.com/MichaelPlug/CAKE-Algorand/wiki/Run-CAKE-API): A step-by-step guide to run CAKE API locally.
+* [**Interact using API**](https://github.com/MichaelPlug/CAKE-Algorand/wiki/Interact-using-CAKE-API): A step-by-step guide to interact with CAKE API.
    * [**Create a new process**](https://github.com/MichaelPlug/CAKE-Algorand/wiki/Create-a-new-process): How to create a new process using CAKE-API
    * [**Cipher message**](https://github.com/MichaelPlug/CAKE-Algorand/wiki/Cipher-message): How to cipher a message using CAKE-API
    * [**Decrypt messages**](https://github.com/MichaelPlug/CAKE-Algorand/wiki/Decrypt-message): How to decrypt a message using CAKE-API
