@@ -16,7 +16,7 @@ The following example is an instance of a cipherable message
 }
 ```
 
-#### Handshake
+### Handshake
 To make an handshake it's necessary to build a dictionary with the process instance id corrisponding to the key 'process_id', and to send a post request to 'dataOwner/handshake'.
 Note that the process instance id is the only value that will be input from here on using as `int`.
 
@@ -31,7 +31,7 @@ Note that the process instance id is the only value that will be input from here
         json = input)
 ```
 
-#### Cipher
+### Cipher
 If the handshaking operation is completed correctly, you can proceed with the encryption of the message.
 You have to build a dictionary, with the described information associated with the following keys:
 - `'processe_id'` : the process_id showed at the end of attribute certification

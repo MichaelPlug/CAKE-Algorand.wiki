@@ -3,7 +3,7 @@
 3. [Access Data](#access-data)
 
 This section describes the methods that allow you to interact with the SKM Server, allowing you to make a handshake with the actors, generate a key and have access to encrypted messages.
-#### Handshake
+### Handshake
 
 Also this time a handshaking is necessary, therefore it is necessary to indicate the address of the reader inside the dictionary given in input using the key 'reader address'. It is also necessary to enter the ID of the message to be decrypted using 'message_id' as key, and the process_id as in the previous step.
 
@@ -23,7 +23,7 @@ Also this time a handshaking is necessary, therefore it is necessary to indicate
 
 ```
 
-#### Generate Keys
+### Generate Keys
 
 At this point using the same dictionary of the previous step it is possible to generate a key for the reader.
 
@@ -43,7 +43,7 @@ At this point using the same dictionary of the previous step it is possible to g
 
 ```
 
-#### Access Data
+### Access Data
 
 By adding the value of the slice id corresponding to the portion of the message to be decrypted to the previously defined dictionary, it is finally possible to access it.
 
