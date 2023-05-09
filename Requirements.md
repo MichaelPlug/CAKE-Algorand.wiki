@@ -1,6 +1,7 @@
 1. [Docker container](#docker-containers)
 2. [Install libraries](#install-libraries)
-3. [Set enviroments](#set-enviroments)
+3. [Generate SSL Certificates](#generate-ssl-certificates)
+4. [Set enviroments](#set-enviroments)
 
 ### Docker container
 There are two ways to run the system. The first one is to download the corresponding Docker Image for the Algorand implementation stored at the [Docker Hub](https://hub.docker.com/repository/docker/apwbs/cake/general).
@@ -53,13 +54,39 @@ If the installation fails again, try these commands too:
 In order to check if 'charm' is successfully installed, try run `python3` (inside the container) and then `import charm`. 
 If there are no errors displayed, the package is correctly installed.
 
+### Generate SSL Certificates
+This step consists in generating the SSL certificates necessary for the communication between the different components of the system. 
+Open the project, and create a new directory named Keys in the folder '\CAKE-Algorand\architecture'. Then, open a terminal in the same folder and run the following commands:
+```openssl req -new -newkey rsa:2048 -days 365 -nodes -x509 -keyout server.key -out server.crt```
+Fill in the requested data on the terminal, keep note of the data entered because they will have to be confirmed later during the installation, in particular the Organization Name will still have to be used.
+```
+Country Name (2 letter code) []:It
+State or Province Name (full name) []:Italy
+Locality Name (eg, city) []:Rome
+Organization Name (eg, company) []:LaSapienza
+Organizational Unit Name (eg, section) []:Computer Science Department 
+Common Name (eg, fully qualified host name) []:Sapienza   
+Email Address []:an@email.address 
+```
+Then, run the following command and fill in the required data like before:
+```openssl req -new -newkey rsa:2048 -days 365 -nodes -x509 -keyout client.key -out client.crt```
+
+
 ### Set enviroments
 Before deploying the contracts it is necessary to create the private and public keys necessary for the process in the .`env` file, together with the network access TOKEN information. You can generate and copy a token on [PureStake](https://developer.purestake.io/).
-The create a file named `.env` in the folder '\CAKE-Algorand', the open the file with an editor and compile it saving your token as 'ALGOD_TOKEN' and a link to the testnet api as 'ALGOD_ADDRESS', like in the example.
+Then, create a file named `.env` in the folder '\CAKE-Algorand', the open the file with an editor and compile it saving your token as 'ALGOD_TOKEN' and a link to the testnet api as 'ALGOD_ADDRESS', like in the example.
 
 ```python
 ALGOD_TOKEN = 'YOUR_TOKEN_HERE'
 ALGOD_ADDRESS = 'https://testnet-algorand.api.purestake.io/ps2'
+```
+
+Append at this list the constant 'SERVER_SNI_HOSTNAME' assigning it as value the 'Organization Name' used in the previous step.
+```python
+ALGOD_TOKEN = 'YOUR_TOKEN_HERE'
+ALGOD_ADDRESS = 'https://testnet-algorand.api.purestake.io/ps2'
+
+SERVER_SNI_HOSTNAME = 'LaSapienza'
 ```
 
 Then, you have to generate the keys you need, you can proceed running `python3 account_creation.py -a` in '\CAKE-Algorand', in this way your `.env` file will be populad. Be careful because this operation can lead to the deletion of any private and public keys saved in the `.env` if it is already populed. Alternatively, you can proceed generating keys and copying manually then in `.env` build a file like in the example. To do this you have to run `python3 account_creation.py` in \CAKE-Algorand.
@@ -69,6 +96,8 @@ At the end of this phase the file .env should contains these content
 ```python
 ALGOD_TOKEN = 'YOUR_TOKEN_HERE'
 ALGOD_ADDRESS = 'https://testnet-algorand.api.purestake.io/ps2'
+
+SERVER_SNI_HOSTNAME = 'LaSapienza'
 
 ADDRESS_CERTIFIER = 'T4PMAA6ODUO3OUAKMG5SFMKYYYSZZIITXReFEXWMIEE2ED2ZIVWHNFG62Q'
 CERTIFIER_PRIVATEKEY = 'YKOWBfu7iNNPGXMSgR3jBC+BAd34Ih6RixyX9Ms7pZOjefHsADzh5dt1AKYbsisVjGJZyhE7xMUl7MQQmiD1lFbA=='
