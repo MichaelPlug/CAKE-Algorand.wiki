@@ -6,6 +6,7 @@ CAKE also has an API to manage its interaction, this section describes its struc
 4. [Run SDM and SKM](#run-sdm-and-skm-servers)
 
 ### Requirement
+To use the api you need to install flask, open the terminal and run `pip install flask`.
 
 ### Initizialization
 The database resetting and the deployment of the contract cannot be done using the API, you have to open your terminal and run in 'CAKE-Algorand/architecture' `sh resetDB.sh` and `sh deploy.sh`.
