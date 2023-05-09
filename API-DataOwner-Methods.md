@@ -8,7 +8,7 @@ This method is used to make an handshake between the data owner and the SDM Serv
 ### Request Parameters
 
 | Name | Type | Required | Description |
-|------|------|----------|-------------|\
+|------|------|----------|-------------|
 | process_id | int | Yes | The ID of the process instance |
 
 ### Response Parameters
