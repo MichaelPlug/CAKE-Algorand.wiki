@@ -1,8 +1,8 @@
-1. [Handshake](#handshake)
-2. [Cipher](#cipher) 
+- [Handshake](#handshake)
+- [Cipher](#cipher)
 
 The guide in this section allows to send message to the SDM server using the API, allowing to cipher a message.
-The following example is an instance of a cipherable message
+The following example is an instance of a message to be ciphered.
 
 ```json
 {
@@ -17,7 +17,7 @@ The following example is an instance of a cipherable message
 ```
 
 ### Handshake
-To make an handshake it's necessary to build a dictionary with the process instance id corrisponding to the key 'process_id', and to send a post request to 'dataOwner/handshake'.
+To make an handshake it's necessary to build a dictionary with the process instance id corresponding to the key 'process_id', and to send a post request to 'dataOwner/handshake'.
 Note that the process instance id is the only value that will be input from here on using as `int`.
 
 ```python
@@ -34,10 +34,10 @@ Note that the process instance id is the only value that will be input from here
 ### Cipher
 If the handshaking operation is completed correctly, you can proceed with the encryption of the message.
 You have to build a dictionary, with the described information associated with the following keys:
-- `'processe_id'` : the process_id showed at the end of attribute certification
+- `'process_id'` : the process_id showed at the end of attribute certification
 - `'entries'` : a list in which each element is a group of entries of the message to be encrypted which will be associated with the same privacy. These groups are represented by a list of strings, where the strings are associated with the keys of the json file.
 - `'policy'` : a string list containing the process_id and the specific policy for the group of entries with the same index in the 'entries' vector. The correct formatting can be seen in the next code example.
-- `'message'` : a string generated from reading the json file containg the messago to cipher
+- `'message'` : a string generated from reading the json file containing the message to cipher
 
 ```python
     import requests 

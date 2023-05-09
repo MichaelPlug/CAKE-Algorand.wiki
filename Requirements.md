@@ -1,7 +1,7 @@
-1. [Docker container](#docker-containers)
-2. [Install libraries](#install-libraries)
-3. [Generate SSL Certificates](#generate-ssl-certificates)
-4. [Set enviroments](#set-enviroments)
+- [Docker container](#docker-container)
+- [Install libraries](#install-libraries)
+- [Generate SSL Certificates](#generate-ssl-certificates)
+- [Set environment](#set-environment)
 
 ### Docker container
 There are two ways to run the system. The first one is to download the corresponding Docker Image for the Algorand implementation stored at the [Docker Hub](https://hub.docker.com/repository/docker/apwbs/cake/general).
@@ -72,7 +72,7 @@ openssl req -new -newkey rsa:2048 -days 365 -nodes -x509 -keyout client.key -out
 
 
 
-### Set enviroments
+### Set environment
 Before deploying the contracts it is necessary to create the private and public keys necessary for the process in the .`env` file, together with the network access TOKEN information. You can generate and copy a token on [PureStake](https://developer.purestake.io/).
 Then, create a file named `.env` in the folder '\CAKE-Algorand', the open the file with an editor and compile it saving your token as 'ALGOD_TOKEN' and a link to the testnet api as 'ALGOD_ADDRESS', like in the example.
 
@@ -89,7 +89,7 @@ ALGOD_ADDRESS = 'https://testnet-algorand.api.purestake.io/ps2'
 SERVER_SNI_HOSTNAME = 'LaSapienza'
 ```
 
-Then, you have to generate the keys you need, you can proceed running `python3 account_creation.py -a` in '\CAKE-Algorand', in this way your `.env` file will be populad. Be careful because this operation can lead to the deletion of any private and public keys saved in the `.env` if it is already populed. Alternatively, you can proceed generating keys and copying manually then in `.env` build a file like in the example. To do this you have to run `python3 account_creation.py` in \CAKE-Algorand.
+Then, you have to generate the keys you need, you can proceed running `python3 account_creation.py -a` in '\CAKE-Algorand', in this way your `.env` file will be populated. Be careful because this operation can lead to the deletion of any private and public keys saved in the `.env` if it is already populated. Alternatively, you can proceed generating keys and copying manually then in `.env` build a file like in the example. To do this you have to run `python3 account_creation.py` in \CAKE-Algorand.
 
 At the end of this phase the file .env should contains these content
 

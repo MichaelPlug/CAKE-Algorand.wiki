@@ -1,7 +1,7 @@
-1. [Read keys and attribute certification](#read-keys-and-attribute-certification)
-2. [Read public key](#read-public-key)
-3. [Read SKM's key](#read-skms-key)
-4. [Attribute certification](#attribute-certification)
+- [Read keys and attribute certification](#read-keys-and-attribute-certification)
+- [Read public key](#read-public-key)
+- [Read SKM's key](#read-skms-key)
+- [Attribute certification](#attribute-certification)
 
 ### Read keys and attribute certification
 
@@ -26,7 +26,7 @@ These two data structures will have to be inserted in a dictionary, with 'actors
 This method return as response the process, to access to this value you can use `response.text`. This value has to be stored on the .env.
 At the end of this run, you have to lunch the SDM and SKM servers using `python3 sdm_server.py` and `python3 skm_server.py`.
 
-This request can be splitted in the following three differents request to the api server, like in the following three subsections. For a correct functioning it is necessary to carry out these operations in the proposed order.
+This request can be divided in the following three different requests to the api server, like in the following three subsections. For a correct functioning it is necessary to carry out these operations in the proposed order.
 
 ### Read public key
 
@@ -47,7 +47,7 @@ It is necessary to construct a list with the names of the actors, and then a ins
 ### Read SKM's key
 
 Using the method in the example is possible to ask to server to read the key of the SKM server stored in the '.env'.
-This method doen't need any input.
+This method doesn't need any input.
 
 ```python
     import requests 
@@ -59,7 +59,7 @@ This method doen't need any input.
 ### Attribute certification
 
 This method allows you to certify on the blockchain the roles assigned to the actors, whose key has previously been read. A dictionary must be defined that associates the roles assigned to the actors involved. Each actor can have multiple roles, and each role can be assigned multiple times.
-This dictonary will have to be inserted in a dictionary, with 'roles' as key, and given as input as in the following example during the request to the api server.
+This dictionary will have to be inserted in a dictionary, with 'roles' as key, and given as input as in the following example during the request to the api server.
 
 ```python
     import requests 
