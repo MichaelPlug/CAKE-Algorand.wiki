@@ -13,7 +13,7 @@ The database resetting and the deployment of the contract cannot be done using t
 ### Run API
 At this point is possible to lunch the API, running `python3 API/api.py`.
 
-The terminal will show the base path to use to interact the API (in the following example it is 'http://127.0.0.1:8888/')
+The terminal will show the base path to use to interact the API (in the following example it is 'http://localhost:8888/')
 
 ```
 root@7e473ad21d74:/CAKE-Algorand/architecture# python3 API/api.py 
@@ -22,7 +22,7 @@ root@7e473ad21d74:/CAKE-Algorand/architecture# python3 API/api.py
    WARNING: This is a development server. Do not use it in a production deployment.
    Use a production WSGI server instead.
  * Debug mode: off
- * Running on http://127.0.0.1:8888/ (Press CTRL+C to quit)
+ * Running on http://localhost:8888/ (Press CTRL+C to quit)
 ```
 
 At this point the API is running, an it's possible interact with it.
@@ -31,7 +31,7 @@ To test if api is correctly working you can run this script anche check if the r
 ```python
     import requests
 
-    response = requests.get('http://127.0.0.1:8888/')
+    response = requests.get('http://localhost:8888/')
 ```
 
 ### Run SDM and SKM servers
