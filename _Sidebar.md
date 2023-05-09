@@ -1,5 +1,5 @@
 **Contents**
-* [**Introduction**](https://github.com/MichaelPlug/CAKE-Algorand/wiki)
+* [**Home**](https://github.com/MichaelPlug/CAKE-Algorand/wiki)
 * [**Quickstart**](https://github.com/MichaelPlug/CAKE-Algorand/wiki/Quickstart)
 * Run API
 * API

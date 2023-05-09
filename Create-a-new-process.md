@@ -1,3 +1,8 @@
+1. [Read keys and attribute certification](#read-keys-and-attribute-certification)
+2. [Read public key](#read-public-key)
+3. [Read SKM's key](#read-skms-key)
+4. [Attribute certification](#attribute-certification)
+
 ### Read keys and attribute certification
 
 Using the API it is possible to read the keys of the skm server actors, and assign the desired roles to the actors involved.

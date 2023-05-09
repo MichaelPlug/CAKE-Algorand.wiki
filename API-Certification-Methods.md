@@ -13,7 +13,7 @@ This method is used to certify the actors involved in a given process. It requir
 
 | Name | Type | Description |
 |------|------|-------------|
-| process_instance_id | str | The ID of the certification process instance |
+| body | str | The ID of the certification process instance |
 | status | int | The status code of the response (200 if successful) |
 
 ### Example Request
@@ -131,7 +131,7 @@ This method is used to certify the attributes of actors involved in a given proc
 
 | Name | Type | Description |
 |------|------|-------------|
-| process_instance_id | str | The ID of the certification process instance |
+| body | str | The ID of the certification process instance |
 | status | int | The status code of the response (200 if successful) |
 
 ### Example Request
