@@ -69,7 +69,8 @@ Locality Name (eg, city) []:Rome
 Organization Name (eg, company) []:LaSapienza
 Organizational Unit Name (eg, section) []:Computer Science Department 
 Common Name (eg, fully qualified host name) []:Sapienza   
-Email Address []:an@email.address ```
+Email Address []:an@email.address 
+```
 Then, run the following command and fill in the required data like before:
 
 ```
