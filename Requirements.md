@@ -57,7 +57,9 @@ If there are no errors displayed, the package is correctly installed.
 ### Generate SSL Certificates
 This step consists in generating the SSL certificates necessary for the communication between the different components of the system. 
 Open the project, and create a new directory named Keys in the folder '\CAKE-Algorand\architecture'. Then, open a terminal in the same folder and run the following commands:
+
 ```openssl req -new -newkey rsa:2048 -days 365 -nodes -x509 -keyout server.key -out server.crt```
+
 Fill in the requested data on the terminal, keep note of the data entered because they will have to be confirmed later during the installation, in particular the Organization Name will still have to be used.
 ```
 Country Name (2 letter code) []:It
@@ -69,7 +71,9 @@ Common Name (eg, fully qualified host name) []:Sapienza
 Email Address []:an@email.address 
 ```
 Then, run the following command and fill in the required data like before:
+
 ```openssl req -new -newkey rsa:2048 -days 365 -nodes -x509 -keyout client.key -out client.crt```
+
 
 
 ### Set enviroments
