@@ -57,7 +57,7 @@ The message to be encrypted must be saved in the path 'CAKE-Algorand/architectur
 }
 ```
 
-The run `sh data_owner.py` to make an handshake an a ciphering request. It's also possible to split these two action running `python3 data_owner.py -hs` to handshake and `python3 data_owner.py -c` to cipher.
+The run `sh data_owner.sh` to make an handshake an a ciphering request. It's also possible to split these two action running `python3 data_owner.py -hs` to handshake and `python3 data_owner.py -c` to cipher.
 At this point,the SDM Server will print the 'slice_id' and 'message_id' values, these information will be used to key requesting.
 ```
 [STARTING] server is starting...
@@ -73,6 +73,6 @@ ipfs hash: QmXoat6pFTVWqahzXvCQTgQ37y7GjUjCBikqFe2cYGUyCi
 ```
 ### Access to data
 
-To send a request via SSL, open the 'client.sh' file, specify the constants like 'reader_address', 'message_id' and 'slice_id, then run ```python3 skm_server.py```. Then, run ```sh client.py```. This command make an handshake between the reader and the skm_server, then it request a key generation and in the end it use to access to the data.
+To send a request via SSL, open the 'client.sh' file, specify the constants like 'reader_address', 'message_id' and 'slice_id, then run ```python3 skm_server.py```. Then, run ```sh client.sh```. This command make an handshake between the reader and the skm_server, then it request a key generation and in the end it use to access to the data.
 If the policy allows it, you will read the data you requested on the terminal.
-If the address used has already performed a handshake and a key generation request, it will be necessary to use ```sh client.py``` setting the variables in the same way.
+If the address used has already performed a handshake and a key generation request, it will be necessary to use ```sh client.sh``` setting the variables in the same way.
