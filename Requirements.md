@@ -63,14 +63,7 @@ openssl req -new -newkey rsa:2048 -days 365 -nodes -x509 -keyout server.key -out
 ```
 
 Fill in the requested data on the terminal, keep note of the data entered because they will have to be confirmed later during the installation, in particular the Organization Name will still have to be used.
-```Country Name (2 letter code) []:It
-State or Province Name (full name) []:Italy
-Locality Name (eg, city) []:Rome
-Organization Name (eg, company) []:LaSapienza
-Organizational Unit Name (eg, section) []:Computer Science Department 
-Common Name (eg, fully qualified host name) []:Sapienza   
-Email Address []:an@email.address 
-```
+
 Then, run the following command and fill in the required data like before:
 
 ```
