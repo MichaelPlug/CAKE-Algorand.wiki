@@ -81,12 +81,6 @@ Content-Type: text/plain
 
 ## Method: GET/POST /certification/skmpublickey/
 
-##### URL
-`/certification/skmpublickey`
-
-##### Method
-`POST`
-
 This method is used to read the public key of the SKM (Secure Key Manager). It does not require any parameters.
 
 ### Response Parameters
@@ -114,11 +108,6 @@ Content-Type: text/plain
 
 ## Method: POST /certification/attributecertification/
 
-##### URL
-`/certification/attributecertification/`
-
-##### Method
-`POST`
 This method is used to certify the attributes of actors involved in a given process. It requires a dictionary containing the roles associated with each actor, which is sent in the request body in JSON format.
 
 ### Request Parameters
