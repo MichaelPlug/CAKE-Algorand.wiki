@@ -2,10 +2,9 @@
 * [**Home**](https://github.com/MichaelPlug/CAKE-Algorand/wiki)
 * [**Requirements**](https://github.com/MichaelPlug/CAKE-Algorand/wiki/Requirements)
 * [**Run CAKE locally**](https://github.com/MichaelPlug/CAKE-Algorand/wiki/Run-CAKE-locally)
-* [**Run CAKE API**](https://github.com/MichaelPlug/CAKE-Algorand/wiki/Run-CAKE-locally)
-* [**Interact using API**](https://github.com/MichaelPlug/CAKE-Algorand/wiki/Run-CAKE-locally)
-* [**API Documentation**](https://github.com/MichaelPlug/CAKE-Algorand/wiki/Run-CAKE-locally)
+* [**Run CAKE API**](https://github.com/MichaelPlug/CAKE-Algorand/wiki/Run-CAKE-API)
+* [**Interact using API**](https://github.com/MichaelPlug/CAKE-Algorand/wiki/Interact-using-API)
+* [**API Documentation**](https://github.com/MichaelPlug/CAKE-Algorand/wiki/API-Documentation)
    * [**API Certification Methods**](https://github.com/MichaelPlug/CAKE-Algorand/wiki/API-Certification-Methods)
-   * Interact with SDM server
-   * Interact with SKM server
-   * API Methods
+   * [**API DataOwner Methods**](https://github.com/MichaelPlug/CAKE-Algorand/wiki/API-DataOwner-Methods)
+   * [**API Client Methods**](https://github.com/MichaelPlug/CAKE-Algorand/wiki/API-Client-Methods)
