@@ -6,7 +6,7 @@
 * [**Interact using API**](https://github.com/MichaelPlug/CAKE-Algorand/wiki/Interact-using-CAKE-API)
    * [**Create a new process**](https://github.com/MichaelPlug/CAKE-Algorand/wiki/Create-a-new-process)
    * [**Cipher message**](https://github.com/MichaelPlug/CAKE-Algorand/wiki/Cipher-message)
-   * [**Decrypt messages**](https://github.com/MichaelPlug/CAKE-Algorand/wiki/Dectypt-message)
+   * [**Decrypt messages**](https://github.com/MichaelPlug/CAKE-Algorand/wiki/Decrypt-message)
 * [**API Documentation**](https://github.com/MichaelPlug/CAKE-Algorand/wiki/API-Documentation)
    * [**API Certification Methods**](https://github.com/MichaelPlug/CAKE-Algorand/wiki/API-Certification-Methods)
    * [**API DataOwner Methods**](https://github.com/MichaelPlug/CAKE-Algorand/wiki/API-DataOwner-Methods)
