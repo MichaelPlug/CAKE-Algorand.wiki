@@ -8,7 +8,7 @@ There are two ways to run the system. The first one is to download the correspon
 
 Otherwise, it is (strongly) recommended to install Docker and create a new image running Ubuntu 18.04 and then start one
 or more containers from that image. To do this, firstly use the DockerFile running `docker build -t image_name PATH_TO_THE_DOCKERFILE/DockerFiles/`
-to create a docker image. Then run `docker run -it -v PATH_TO_CAKE-AlgorandFOLDER/CAKE-Agorand/:/CAKE-Algorand image_name`
+to create a docker image. Then run `docker run -it -v PATH_TO_CAKE-AlgorandFOLDER/CAKE-Algorand/:/CAKE-Algorand image_name`
 to create a container starting from the image created in the previous step. To run the first instance of a container run
 `docker start container_name`, then run `docker attach container_name`. To run other independent instances of the same container run
 `docker exec -it container_name bin/bash`. Running other instances (from the second on) of the same container with 
