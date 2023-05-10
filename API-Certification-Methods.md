@@ -35,15 +35,6 @@ input = {'actors': actors, 'roles': roles}
 response = requests.post('http://127.0.0.1:8888/certification', json = input)
 ```
 
-### Example Response
-
-```
-HTTP/1.1 200 OK
-Content-Type: text/plain
-
-"123456789"
-``` 
-
 ## Method: POST /certification/readpublickey/
 
 This method is used to read the public keys of actors involved in a given process. It requires a list containing the actors' names, which is sent in the request body in JSON format.
@@ -74,14 +65,6 @@ response = requests.post('http://127.0.0.1:8888/certification/readpublickey',
 
 ```
 
-### Example Response
-
-```
-HTTP/1.1 200 OK
-Content-Type: text/plain
-
-"Public keys read"
-``` 
 
 ## Method: GET/POST /certification/skmpublickey/
 
@@ -100,15 +83,6 @@ import requests
 
 response = requests.post('http://127.0.0.1:8888/certification/skmpublickey')
 ```
-
-### Example Response
-
-```
-HTTP/1.1 200 OK
-Content-Type: text/plain
-
-"SKM public key read"
-``` 
 
 ## Method: POST /certification/attributecertification/
 
@@ -141,12 +115,5 @@ response = requests.post('http://127.0.0.1:8888/certification/attributecertifica
     json = input)
 ```
 
-### Example Response
 
-```
-HTTP/1.1 200 OK
-Content-Type: text/plain
-
-"123456789"
-``` 
 

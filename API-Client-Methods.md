@@ -35,15 +35,6 @@ response = requests.post('http://127.0.0.1:8888/client/handshake',
     json = input)
 ```
 
-### Example Response
-
-```
-HTTP/1.1 200 OK
-Content-Type: text/plain
-
-"Handshake completed"
-```
-
 ##    
 
 Generate the key to decrypt the message. It requires the process instance id, the message id and the reader address.
@@ -77,15 +68,6 @@ input = {'process_id' : process_instance_id,
 
 response = requests.post('http://127.0.0.1:8888/client/generateKey',
     json = input)
-```
-
-### Example Response
-
-```
-HTTP/1.1 200 OK
-Content-Type: text/plain
-
-"Key generated"
 ```
 
 ## POST /client/accessData
@@ -122,13 +104,4 @@ input = {'process_id' : process_instance_id,
 
 response = requests.post('http://127.0.0.1:8888/client/accessData',
     json = input)
-```
-
-### Example Response
-
-```
-HTTP/1.1 200 OK
-Content-Type: text/plain
-
-"Data accessed"
 ```
