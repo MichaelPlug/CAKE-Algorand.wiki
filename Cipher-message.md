@@ -48,9 +48,9 @@ You have to build a dictionary, with the described information associated with t
         ['Acronym', 'Abbrev'],
         ['Specs', 'Dates', 'GlossTerm']]
 
-    policy = [process_instance_id + ' and (MANUFACTURER or SUPPLIER)',
-          process_instance_id + ' and (MANUFACTURER or (SUPPLIER and ELECTRONICS))',
-          process_instance_id + ' and (MANUFACTURER or (SUPPLIER and MECHANICS))']
+    policy = [str(process_instance_id) + ' and (MANUFACTURER or SUPPLIER)',
+          str(process_instance_id) + ' and (MANUFACTURER or (SUPPLIER and ELECTRONICS))',
+          str(process_instance_id) + ' and (MANUFACTURER or (SUPPLIER and MECHANICS))']
 
     g = open('your/data.json')
 
