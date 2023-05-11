@@ -1,6 +1,9 @@
 CAKE also has an API to manage its interaction, this section describes its structure and use.
 
-In the following sub-pages it is described step by step how to use the API to interact correctly with the system. In the examples the python language will be used, but it is possible to make requests to the server equivalently using other languages. In particular, the 'requests' library will be used. So all the python script will start with the following line:
+In the following sub-pages it is described step by step how to use the API to interact correctly with the system. 
+
+Although the python language will be used in the examples it will also be possible to make requests to the server using other languages. The choice of this language is totally arbitrary.
+In particular, the 'requests' library will be used. So all the python script will start with the following line:
 ```python
     import requests 
 

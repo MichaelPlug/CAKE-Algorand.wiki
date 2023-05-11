@@ -70,8 +70,6 @@ Then, run the following command and fill in the required data like before:
 openssl req -new -newkey rsa:2048 -days 365 -nodes -x509 -keyout client.key -out client.crt
 ```
 
-
-
 ### Set environment
 Before deploying the contracts it is necessary to create the private and public keys necessary for the process in the .`env` file, together with the network access TOKEN information. You can generate and copy a token on [PureStake](https://developer.purestake.io/).
 Then, create a file named `.env` in the folder '\CAKE-Algorand', the open the file with an editor and compile it saving your token as 'ALGOD_TOKEN' and a link to the testnet api as 'ALGOD_ADDRESS', like in the example.
@@ -81,12 +79,15 @@ ALGOD_TOKEN = 'YOUR_TOKEN_HERE'
 ALGOD_ADDRESS = 'https://testnet-algorand.api.purestake.io/ps2'
 ```
 
-Append at this list the constant 'SERVER_SNI_HOSTNAME' assigning it as value the 'Organization Name' used in the previous step.
+Append at this list the constant 'SERVER_SNI_HOSTNAME' assigning it as value the 'Organization Name' used in the previous step. Append also the variables 'SDM_PORT' and 'SKM_PORT' assigning them respectively the numbers of the ports that you want to assign to the SDM and SKM servers. In this example we will use the ports 5050 and 5051.
+
 ```python
 ALGOD_TOKEN = 'YOUR_TOKEN_HERE'
 ALGOD_ADDRESS = 'https://testnet-algorand.api.purestake.io/ps2'
 
 SERVER_SNI_HOSTNAME = 'LaSapienza'
+SDM_PORT = 5050
+SKM_PORT = 5051
 ```
 
 Then, you have to generate the keys you need, you can proceed running `python3 account_creation.py -a` in '\CAKE-Algorand', in this way your `.env` file will be populated. Be careful because this operation can lead to the deletion of any private and public keys saved in the `.env` if it is already populated. Alternatively, you can proceed generating keys and copying manually then in `.env` build a file like in the example. To do this you have to run `python3 account_creation.py` in \CAKE-Algorand.
@@ -115,5 +116,5 @@ ADDRESS_CREATOR = 'PQMOY2OEGP77TSJSBJRMKHRYA2YS34GOFJMH2LVYMPVPPLQZJZNBJSTX74'
 CREATOR_PRIVATEKEY =  '3rLhwfN9Z+GkYuXSpHTd51JW1CN+eS0NwI/FriwBMGN8GOxpxDP/+ckyCmLFHjgGsS3wzipYfS32Y+r3rhlOWg=='
 PASSPHRASE_CREATOR = 'forward girl thought soccer solve debate benefit vulcano olympic spoon upgrade common protect vital valve just pizza ability side unable sun about book about that'
 ```
-
 At the end of these phase you have to use and Algo Dispenser [like this](https://bank.testnet.algorand.network/) to get some Algo for each of your new addresses.
+
