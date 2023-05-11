@@ -1,5 +1,5 @@
-- [Handshake](#handshake)
-- [Cipher](#cipher)
+1. [Handshake](#handshake)
+2. [Cipher](#cipher)
 
 The guide in this section allows to send message to the SDM server using the API, allowing to cipher a message.
 The following example is an instance of a message to be ciphered.
