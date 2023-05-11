@@ -6,3 +6,11 @@ The API documentation is divided into these sections:
 - [**API Client Methods**](https://github.com/MichaelPlug/CAKE-Algorand/wiki/API-Client-Methods): methods to interact with the SKM server to decrypt a message.
 
 These pages contain a comprehensive list of all the methods available in the CAKE-Algorand API and their description. 
+
+Although the python language will be used in the examples it will also be possible to make requests to the server using other languages. The choice of this language is totally arbitrary.
+In particular, the 'requests' library will be used. So all the python script will start with the following line:
+```python
+    import requests 
+
+    #YOUR CODE
+```
