@@ -3,7 +3,7 @@
 * [**Requirements**](https://github.com/MichaelPlug/CAKE-Algorand/wiki/Requirements)
 * [**Run CAKE locally**](https://github.com/MichaelPlug/CAKE-Algorand/wiki/Run-CAKE-locally)
 * [**Run CAKE API**](https://github.com/MichaelPlug/CAKE-Algorand/wiki/Run-CAKE-API)
-* [**Interact using API**](https://github.com/MichaelPlug/CAKE-Algorand/wiki/Interact-using-CAKE-API)
+* [**Interact using CAKE API**](https://github.com/MichaelPlug/CAKE-Algorand/wiki/Interact-using-CAKE-API)
    * [**Create a new process**](https://github.com/MichaelPlug/CAKE-Algorand/wiki/Create-a-new-process)
    * [**Cipher message**](https://github.com/MichaelPlug/CAKE-Algorand/wiki/Cipher-message)
    * [**Decrypt messages**](https://github.com/MichaelPlug/CAKE-Algorand/wiki/Decrypt-message)
