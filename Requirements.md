@@ -20,36 +20,36 @@ The following libraries must be installed inside the container: python3.6, [char
 [rsa](https://pypi.org/project/rsa/), [web3](https://web3py.readthedocs.io/en/stable/quickstart.html) (python-version), 
 [python-decouple](https://pypi.org/project/python-decouple/), [truffle](https://trufflesuite.com/docs/truffle/how-to/install/),
 [nodejs and npm](https://nodejs.dev/en/) (recommended node version 16.19.0, npm version 8.19.3), 
-sqlite3 (python3 -m pip install sqlite3), ipfs (for local node) run:
-1. python3.6 -m pip install ipfshttpclient
-2. wget https://dist.ipfs.io/go-ipfs/v0.7.0/go-ipfs_v0.7.0_linux-amd64.tar.gz
-3. tar -xvzf go-ipfs_v0.7.0_linux-amd64.tar.gz
-4. cd go-ipfs
-5. sudo bash install.sh
-6. ipfs init
-7. ipfs daemon (in another terminal window).
+sqlite3 (`python3 -m pip install sqlite3`), ipfs (for local node) run:
+1. `python3.6 -m pip install ipfshttpclient`
+2. `wget https://dist.ipfs.io/go-ipfs/v0.7.0/go-ipfs_v0.7.0_linux-amd64.tar.gz`
+3. `tar -xvzf go-ipfs_v0.7.0_linux-amd64.tar.gz`
+4. `cd go-ipfs`
+5. `sudo bash install.sh`
+6. `ipfs init`
+7. `ipfs daemon` (in another terminal window).
 
 If the installation of 'charm' fails, try running these commands: 
-1. sudo apt-get install libgmp3-dev libssl-dev
-2. wget https://crypto.stanford.edu/pbc/files/pbc-0.5.14.tar.gz
-3. tar xvf pbc-0.5.14.tar.gz
-4. cd pbc-0.5.14
-5. ("sudo apt-get install flex bison" may be necessary, depending on what you already have on your system)
-6. ./configure
-7. make
-8. sudo make install
-9. pip install sovrin
+1. `sudo apt-get install libgmp3-dev libssl-dev`
+2. `wget https://crypto.stanford.edu/pbc/files/pbc-0.5.14.tar.gz`
+3. `tar xvf pbc-0.5.14.tar.gz`
+4. `cd pbc-0.5.14`
+5. (`sudo apt-get install flex bison` may be necessary, depending on what you already have on your system)
+6. `./configure`
+7. `make`
+8. `sudo make install`
+9. `pip install sovrin`
 
 If the installation fails again, try these commands too:
-1. sudo apt-get git
-2. sudo apt-get install m4
-3. git clone https://github.com/JHUISI/charm.git
-4. cd charm
-5. sudo ./configure.sh
-6. sudo make
-7. sudo make install
-8. sudo ldconfig
-9. sudo -H pip install sovrin
+1. `sudo apt-get git`
+2. `sudo apt-get install m4`
+3. `git clone https://github.com/JHUISI/charm.git`
+4. `cd charm`
+5. `sudo ./configure.sh`
+6. `sudo make`
+7. `sudo make install`
+8. `sudo ldconfig`
+9. `sudo -H pip install sovrin`
 
 In order to check if 'charm' is successfully installed, try run `python3` (inside the container) and then `import charm`. 
 If there are no errors displayed, the package is correctly installed.
