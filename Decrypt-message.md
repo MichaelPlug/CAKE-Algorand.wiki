@@ -1,11 +1,11 @@
-1. [Handshake](#handshake)
-2. [Generate Keys](#generate-keys)
-3. [Access Data](#access-data)
+- [Handshake](#handshake)
+- [Generate Keys](#generate-keys)
+- [Access Data](#access-data)
 
 This section describes the methods that allow you to interact with the SKM Server, allowing you to make a handshake with the actors, generate a key and have access to encrypted messages.
 ### Handshake
 
-Also this time a handshaking is necessary, therefore it is necessary to indicate the address of the reader inside the dictionary given in input using the key 'reader address'. It is also necessary to enter the ID of the message to be decrypted using 'message_id' as key, and the process_id as in the previous step.
+Also in this case you need to perform the handshake, therefore it is necessary to indicate the address of the reader inside the dictionary given in input using the key 'reader address'. It is also necessary to enter the ID of the message to be decrypted using 'message_id' as key, and the process_id as in the previous step.
 
 ```python
     import requests 

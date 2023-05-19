@@ -4,8 +4,8 @@
 
 ### Initialize CAKE application
 The databases for all the actors involved in the process need to be created, and then you have to read the keys of the addresses involved and certify on the blockchain the attributes assignment.
-To specify the actors you want to give a pair, you have to open 'certification.sh' and use this two lined for each actors involved on the top of the shell script:
-```python
+To specify the actors you want to give a pair, you have to open 'certification.sh' and use these two lines for each actor involved on the top of the shell script:
+```bash
 python3 reader_public_key.py --reader 'NAME_OF_THE_ACTOR'
 echo "✅ Read public key of NAME_OF_THE_ACTOR"
 ```
@@ -29,7 +29,7 @@ dict_users = {
     supplier2_address: [str(process_instance_id), 'SUPPLIER', 'MECHANICS']
 }
 ```
-Next, opening 'architecture' directory with you terminal an using the `sh initialize.sh` command you can initialize CAKE.This command creates the necessary databases, resetting the ones already initialized if present, deploys the applications on the Algorand network. In the end, it read the actors' keys and SKM's keys, and store the defined attributes in the past step on the blockchain. 
+Next, opening 'architecture' directory with you terminal an using the `sh initialize.sh` command you can initialize CAKE.This command creates the necessary databases, resetting the ones already initialized if present, deploys the applications on the Algorand network. In the end, it reads the actors' keys and SKM's keys, and stores the defined attributes in the past step on the blockchain. 
 
 ### Message ciphering
 Firstly, run the SDM server with `python3 sdm_server.py`. From the terminal you will be able to read what is the address used by the server. Copy and paste it into the .env file, assigning it to the 'SERVER' constant.
@@ -61,8 +61,8 @@ The message to be encrypted must be saved in the path 'CAKE-Algorand/architectur
 }
 ```
 
-The run `sh data_owner.sh` to make an handshake an a ciphering request. It's also possible to split these two action running `python3 data_owner.py -hs` to handshake and `python3 data_owner.py -c` to cipher.
-At this point,the SDM Server will print the 'slice_id' and 'message_id' values, these information will be used to key requesting.
+Then run `sh data_owner.sh` to make an handshake an a ciphering request. It is also possible to split these two actions running `python3 data_owner.py -hs` to perform the handshake and `python3 data_owner.py -c` to cipher.
++At this point,the SDM Server will print the 'slice_id' and 'message_id' values,these information will be used for the key request phase.
 ```
 [STARTING] server is starting...
 [LISTENING] Server is listening on 172.17.0.2
@@ -77,6 +77,6 @@ ipfs hash: QmXoat6pFTVWqahzXvCQTgQ37y7GjUjCBikqFe2cYGUyCi
 ```
 ### Access to data
 
-To send a request via SSL, open the 'client.sh' file, specify the constants like 'reader_address', 'message_id' and 'slice_id, then run ```python3 skm_server.py```. Then, run ```sh client.sh```. This command make an handshake between the reader and the skm_server, then it request a key generation and in the end it use to access to the data.
+To send a request via SSL, open the 'client.sh' file, specify the constants like 'reader_address', 'message_id' and 'slice_id, then run ```python3 skm_server.py```. Then, run ```sh client.sh```. This command makes an handshake between the reader and the skm_server, it requests a decryption key and, finally, accesses the data.
 If the policy allows it, you will read the data you requested on the terminal.
 If the address used has already performed a handshake and a key generation request, it will be necessary to use ```sh client.sh``` setting the variables in the same way.

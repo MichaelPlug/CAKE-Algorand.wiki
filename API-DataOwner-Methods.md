@@ -38,9 +38,9 @@ This method is used to send the ciphered data to the SDM Server. It requires the
 |------|------|----------|-------------|
 | process_id | int | Yes | The ID of the process instance |
 | message | str | Yes | A string generated from reading the json file containing the message to cipher |
-| policy | str | Yes | A string list containing the process_id and the specific policy for the group of entries with the same index in the 'entries' vector. The correct formatting can be seen in the next code example | 
-| entries | str | Yes | a list in which each element is a group of entries of the message to be encrypted which will be associated with the same privacy. These groups are represented by a list of strings, where the strings are associated with the keys of the json file |
-
+| policy | str | Yes | A list of strings containing a logical expression for each group of entries. In the logical expression it is possible to specify the associated process instance id and the roles of who has the right to read the associated entry. The correct formatting can be seen in the next code example | 
++| entries | str | Yes | A list in which each element is a group of entries of the message to be encrypted which will be associated with the same privacy. These groups are represented by a list of strings, where the strings are associated with the keys of the json file |
+ 
 ### Response Parameters
 | Name | Type | Description |
 |------|------|-------------|

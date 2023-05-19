@@ -27,8 +27,8 @@ root@7e473ad21d74:/CAKE-Algorand/architecture# python3 API/api.py
  * Running on http://localhost:8888/ (Press CTRL+C to quit)
 ```
 
-At this point the API is running, an it's possible interact with it.
-To test if api is correctly working you can run this script and check if the request status is 200.
+At this point the API is running, an it is possible interact with it.
+To test if the API is correctly working you can run this script and check if the request status is 200.
 
 ```python
     import requests

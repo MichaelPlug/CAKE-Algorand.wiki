@@ -37,7 +37,7 @@ response = requests.post('http://127.0.0.1:8888/client/handshake',
 
 ##    
 
-Generate the key to decrypt the message. It requires the process instance id, the message id and the reader address.
+Generating the key to decrypt the message requires the process instance id, the message id and the reader address.
 It also requires that the reader has done a handshake with the SKM server in the past for the requested process and message.
 
 ### Request Parameters
@@ -72,7 +72,7 @@ response = requests.post('http://127.0.0.1:8888/client/generateKey',
 
 ## POST /client/accessData
 
-Access to a portion of information of a message. It requires the process instance id, the message id, the slice_id and the reader address. It also requires that the reader has done a handshake and key generation with the SKM server in the past for the requested process and message.
+Accessing a portion of information of a message requires the process instance id , the message id, the slice_id and the reader address. It also requires that the reader has done a handshake and key generation with the SKM server in the past for the requested process and message.
 
 ### Request Parameters
 | Name | Type | Required | Description |

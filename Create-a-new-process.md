@@ -1,13 +1,13 @@
-1. [Read keys and attribute certification](#read-keys-and-attribute-certification)
-2. [Read public key](#read-public-key)
-3. [Read SKM's key](#read-skms-key)
-4. [Attribute certification](#attribute-certification)
+- [Read keys and attribute certification](#read-keys-and-attribute-certification)
+- [Read public key](#read-public-key)
+- [Read SKM's key](#read-skms-key)
+- [Attribute certification](#attribute-certification)
 
 ### Read keys and attribute certification
 
 Using the API it is possible to read the keys of the skm server actors, and assign the desired roles to the actors involved.
 It is necessary to define a list with the names of the actors, remember that the name must be the same used inside the env when the address and public key of the actor are specified.
-In addition to a list of strings with the actors involved, a dictionary must be defined that associates the roles assigned to the actors involved. Each actor can have multiple roles, and each role can be assigned multiple times.
+In addition to a list of strings with the actors involved, a dictionary must be defined and it associates the roles assigned to the actors involved. Each actor can have multiple roles, and each role can be assigned multiple times.
 These two data structures will have to be inserted in a dictionary, with 'actors' and 'roles' as keys respectively, and given as input as in the following example during the request to the api server.
 ```python
     import requests 
@@ -24,8 +24,7 @@ These two data structures will have to be inserted in a dictionary, with 'actors
 ```
 
 The response of the request made to the server consists of the generated process instance id.
-Using the library the example can be achieved with the following line of code:
-
+Using the library in the example it can be accessed with the following line of code:
 ```python
     response.text
 ```
@@ -80,7 +79,6 @@ This dictionary will have to be inserted in a dictionary, with 'roles' as key, a
 ```
 
 The response of the request made to the server consists of the generated process instance id.
-Using the library the example can be achieved with the following line of code:
-```python
+Using the library in the example it can be accessed with the following line of code:```python
     response.text
 ```
