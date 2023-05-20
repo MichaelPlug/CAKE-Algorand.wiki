@@ -7,7 +7,7 @@ The API documentation is divided into these sections:
 
 These pages contain a comprehensive list of all the methods available in the CAKE-Algorand API and their description. 
 
-Although the python language will be used in the examples it will also be possible to make requests to the server using other languages. The choice of this language is totally arbitrary.
+Although the python language is used in the examples it will also be possible to make requests to the server using other programming languages. The choice of this language is totally arbitrary.
 In particular, the 'requests' library will be used. So all the python script will start with the following line:
 ```python
     import requests 

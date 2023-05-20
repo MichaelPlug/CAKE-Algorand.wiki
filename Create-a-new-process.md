@@ -33,8 +33,8 @@ This request can be divided in the following three different requests to the api
 
 ### Read public key
 
-Using the method in the example is possible to ask to server to read the keys of the actors stored in the '.env' files.
-It is necessary to construct a list with the names of the actors, and then a insert the list into a dictionary with the key 'actors', like to what was described previously. This dictionary will be input like in the example.
+Using the method in the example it is possible to ask to server to read the keys of the actors stored in the '.env' files.
+It is necessary to construct a list with the names of the actors, and then a insert the list into a dictionary with the key 'actors', as described above. This dictionary is used as input like in the example.
 ```python
     import requests 
 
@@ -49,8 +49,8 @@ It is necessary to construct a list with the names of the actors, and then a ins
 
 ### Read SKM's key
 
-Using the method in the example is possible to ask to server to read the key of the SKM server stored in the '.env'.
-This method doesn't need any input.
+Using the method in the example is possible to ask to the server to read the key of the SKM server stored in the '.env'.
+This method does not need any input.
 
 ```python
     import requests 
@@ -61,7 +61,7 @@ This method doesn't need any input.
 
 ### Attribute certification
 
-This method allows you to certify on the blockchain the roles assigned to the actors, whose key has previously been read. A dictionary must be defined that associates the roles assigned to the actors involved. Each actor can have multiple roles, and each role can be assigned multiple times.
+This method allows you to certify on the blockchain the roles assigned to the actors, whose key has previously been read. A dictionary must be defined and it associates the roles assigned to the actors involved. Each actor can have multiple roles, and each role can be assigned multiple times.
 This dictionary will have to be inserted in a dictionary, with 'roles' as key, and given as input as in the following example during the request to the api server.
 
 ```python
