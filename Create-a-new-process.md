@@ -79,6 +79,7 @@ This dictionary will have to be inserted in a dictionary, with 'roles' as key, a
 ```
 
 The response of the request made to the server consists of the generated process instance id.
-Using the library in the example it can be accessed with the following line of code:```python
+Using the library in the example it can be accessed with the following line of code:
+```python
     response.text
 ```
