@@ -4,32 +4,31 @@
 
 ### Initialize CAKE application
 The databases for all the actors involved in the process need to be created, and then you have to read the keys of the addresses involved and certify on the blockchain the attributes assignment.
-To specify the actors you want to give a pair, you have to open 'certification.sh' and use these two lines for each actor involved on the top of the shell script:
+To specify the actors you want to give a pair, you have to open 'certification.sh' and use this line for each actor involved on the top of the shell script:
 ```bash
-python3 reader_public_key.py --reader 'NAME_OF_THE_ACTOR'
-echo "✅ Read public key of NAME_OF_THE_ACTOR"
+python3 reader_public_key.py -o 0 --reader 'NAME_OF_THE_ACTOR'
 ```
-Open the attribute certifier file, 'attribute_certifier.py', and write down the attributes that you intend to give to the actors of the system. 
+Open the certifier file, 'certifier.py', and write down the attributes that you intend to give to the actors of the system on the button of the file, after the statement `elif args.operation == 2:`. In this example, the manufacturer will have the attribute 'MANUFACTURER', the supplier1 will have the attributes 'SUPPLIER' and 'ELECTRONICS', and the supplier2 will have the attributes 'SUPPLIER' and 'MECHANICS'.
 ```python
+    elif args.operation == 2:
+        manufacturer_address = config('ADDRESS_MANUFACTURER')
+        supplier1_address = config('ADDRESS_SUPPLIER1')
+        supplier2_address = config('ADDRESS_SUPPLIER2')
 
-an_actor_address = config('NAME_OF_THE_ACTOR')
-manufacturer_address = config('ADDRESS_MANUFACTURER')
-supplier1_address = config('ADDRESS_SUPPLIER1')
-supplier2_address = config('ADDRESS_SUPPLIER2')
+        roles = {
+            'MANUFACTURER': ['MANUFACTURER'],
 
+            'SUPPLIER1': ['SUPPLIER', 'ELECTRONICS'],
 
-dict_users = {
-
-    an_actor_address = [str(process_instance_id), 'AN_ATTRIBUTE', 'ANOTHER_ATTRIBUTE'],
-
-    manufacturer_address: [str(process_instance_id), 'MANUFACTURER'],
-
-    supplier1_address: [str(process_instance_id), 'SUPPLIER', 'ELECTRONICS'],
-
-    supplier2_address: [str(process_instance_id), 'SUPPLIER', 'MECHANICS']
-}
+            'SUPPLIER2': ['SUPPLIER', 'MECHANICS']
+    }
 ```
-Next, opening 'architecture' directory with you terminal an using the `sh initialize.sh` command you can initialize CAKE.This command creates the necessary databases, resetting the ones already initialized if present, deploys the applications on the Algorand network. In the end, it reads the actors' keys and SKM's keys, and stores the defined attributes in the past step on the blockchain. 
+Next, opening 'architecture' directory with you terminal an using the `sh initialize.sh` command you can initialize CAKE. This command creates the necessary databases, resetting the ones already initialized if present, deploys the applications on the Algorand network. In the end, it reads the actors' keys and SKM's keys, and stores the defined attributes in the past step on the blockchain. 
+
+Furthermore, to streamline the process, you can split the initial database resetting operation from the rest by employing the sh reset_DB.sh command. This command specifically focuses on resetting the databases without going through the entire initialization process. If you want to handle certification separately, you can use the sh certification.sh command.
+
+For a more programmatic approach to certification, you can interact with the Certifier class defined in the certifier.py module. By calling the Certifier.certify method and providing it with the necessary inputs, such as the names of all actors and the roles dictionary, you can efficiently carry out the certification step.
+
 
 ### Message ciphering
 Firstly, run the SDM server with `python3 sdm_server.py`. From the terminal you will be able to read what is the address used by the server. Copy and paste it into the .env file, assigning it to the 'SERVER' constant.
