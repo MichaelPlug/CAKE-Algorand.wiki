@@ -25,9 +25,9 @@ Open the certifier file, 'certifier.py', and write down the attributes that you 
 ```
 Next, opening 'architecture' directory with you terminal an using the `sh initialize.sh` command you can initialize CAKE. This command creates the necessary databases, resetting the ones already initialized if present, deploys the applications on the Algorand network. In the end, it reads the actors' keys and SKM's keys, and stores the defined attributes in the past step on the blockchain. 
 
-Furthermore, to streamline the process, you can split the initial database resetting operation from the rest by employing the sh reset_DB.sh command. This command specifically focuses on resetting the databases without going through the entire initialization process. If you want to handle certification separately, you can use the sh certification.sh command.
+Furthermore, to streamline the process, you can split the initial database resetting operation from the rest by employing the `sh reset_DB.sh` command. This command specifically focuses on resetting the databases without going through the entire initialization process. If you want to handle certification separately, you can use the `sh certification.sh` command.
 
-For a more programmatic approach to certification, you can interact with the Certifier class defined in the certifier.py module. By calling the Certifier.certify method and providing it with the necessary inputs, such as the names of all actors and the roles dictionary, you can efficiently carry out the certification step.
+For a more programmatic approach to certification, you can interact with the Certifier class defined in the `certifier.py` module. By calling the `Certifier.certify()` method and providing it with the necessary inputs, such as the names of all actors and the roles dictionary, you can efficiently carry out the certification step.
 
 
 ### Message ciphering
