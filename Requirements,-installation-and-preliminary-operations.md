@@ -62,7 +62,7 @@ Open the project, and create a new directory named Keys in the folder '\CAKE-Alg
 openssl req -new -newkey rsa:2048 -days 365 -nodes -x509 -keyout server.key -out server.crt 
 ```
 
-Fill in the requested data on the terminal, keep note of the data entered because they will have to be confirmed later during the installation, in particular the Organization Name will still have to be used.
+Fill in the requested data on the terminal, keep note of the data entered because they will have to be confirmed later during the installation, in particular the __Common Name__ will still have to be used.
 
 Then, run the following command and fill in the required data like before:
 
@@ -79,7 +79,9 @@ ALGOD_TOKEN = 'YOUR_TOKEN_HERE'
 ALGOD_ADDRESS = 'https://testnet-algorand.api.purestake.io/ps2'
 ```
 
-Append at this list the constant 'SERVER_SNI_HOSTNAME' assigning it as value the 'Organization Name' used in the previous step. Append also the variables 'SDM_PORT' and 'SKM_PORT' assigning them respectively the numbers of the ports that you want to assign to the SDM and SKM servers. In this example we will use the ports 5050 and 5051.
+Append at this list the constant 'SERVER_SNI_HOSTNAME' assigning it as value the 'Common_Name' used in the previous step. Append also the variables 'SDM_PORT' and 'SKM_PORT' assigning them respectively the numbers of the ports that you want to assign to the SDM and SKM servers. In this example we will use the ports 5050 and 5051. Assign to the variable 'HEADER' the value 64.
+
+```python
 
 ```python
 ALGOD_TOKEN = 'YOUR_TOKEN_HERE'
@@ -88,6 +90,7 @@ ALGOD_ADDRESS = 'https://testnet-algorand.api.purestake.io/ps2'
 SERVER_SNI_HOSTNAME = 'LaSapienza'
 SDM_PORT = 5050
 SKM_PORT = 5051
+HEADER = 64
 ```
 
 Then, you have to generate the keys you need, you can proceed running `python3 account_creation.py -a` in '\CAKE-Algorand', in this way your `.env` file will be populated. Be careful because this operation can lead to the deletion of any private and public keys saved in the `.env` if it is already populated. Alternatively, you can proceed generating keys and copying manually then in `.env` build a file like in the example. To do this you have to run `python3 account_creation.py` in \CAKE-Algorand.
@@ -100,8 +103,8 @@ ALGOD_ADDRESS = 'https://testnet-algorand.api.purestake.io/ps2'
 
 SERVER_SNI_HOSTNAME = 'LaSapienza'
 
-CERTIFIER_ADDRESS = 'T4PMAA6ODUO3OUAKMG5SFMKYYYSZZIITXReFEXWMIEE2ED2ZIVWHNFG62Q'
-PRIVATEKEY_CERTIFIER = 'YKOWBfu7iNNPGXMSgR3jBC+BAd34Ih6RixyX9Ms7pZOjefHsADzh5dt1AKYbsisVjGJZyhE7xMUl7MQQmiD1lFbA=='
+ADDRESS_CERTIFIER = 'T4PMAA6ODUO3OUAKMG5SFMKYYYSZZIITXReFEXWMIEE2ED2ZIVWHNFG62Q'
+CERTIFIER_PRIVATEKEY = 'YKOWBfu7iNNPGXMSgR3jBC+BAd34Ih6RixyX9Ms7pZOjefHsADzh5dt1AKYbsisVjGJZyhE7xMUl7MQQmiD1lFbA=='
 ADDRESS_MANUFACTURER = 'S4HU4ZINJ5YHL2OBW3VM6S5HLKRSRR2XWPVDFMHGEKR5TVHV2VOFLOEWGE'
 PRIVATEKEY_MANUFACTURER = 'nmSjXkuXkHKeqTLq040L2dHcqjL4wmNNT+2ZfFjOm71XD05lDU9wdenBturPS6daoyjHV7PqMrDmIqPZ1PXVXA=='
 ADDRESS_SUPPLIER1 = 'MEDEZGMMSDFUBBWSMVDNN3HGL44SS7OPIDAC4H6SMPRWRBAXIM2SHEN3Z4'
