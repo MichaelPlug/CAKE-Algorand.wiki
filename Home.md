@@ -6,7 +6,7 @@ for the Ethereum and Algorand implementation of the CAKE approach.
 
 This GitHub Wiki contains the following pages:
 * [**Home**](https://github.com/MichaelPlug/CAKE-Algorand/wiki): This page.
-* [**Requirements**](https://github.com/MichaelPlug/CAKE-Algorand/wiki/Requirements): A description of the requirements to run CAKE, from the docker execution to the .env file configuration.
+* [**Requirements, installation and preliminary operations**](https://github.com/MichaelPlug/CAKE-Algorand/wiki/Requirements,-installation-and-preliminary-operations): A description of the requirements to run CAKE, from the docker execution to the .env file configuration.
 * [**Run CAKE locally**](https://github.com/MichaelPlug/CAKE-Algorand/wiki/Run-CAKE-locally): A step-by-step guide to run CAKE locally.
 * [**Run CAKE API**](https://github.com/MichaelPlug/CAKE-Algorand/wiki/Run-CAKE-API): A step-by-step guide to run CAKE API locally.
 * [**Interact using API**](https://github.com/MichaelPlug/CAKE-Algorand/wiki/Interact-using-CAKE-API): A step-by-step guide to interact with CAKE API.
