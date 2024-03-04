@@ -25,6 +25,14 @@ This method is used to certify the actors involved in a given process. It requir
 
 ```python
 import requests 
+import ssl
+server_cert = '../Keys/api.crt'
+client_cert = '../Keys/client.crt'
+client_key = '../Keys/client.key'
+
+
+context = ssl.create_default_context(ssl.Purpose.SERVER_AUTH, cafile=server_cert)
+context.load_cert_chain(certfile=client_cert, keyfile=client_key)
 
 actors = ['ALICE', 'BOB']
 roles = {'ALICE': ['MANUFACTURER', 'ELECTRONICS', 'SUPERVISOR'],
@@ -32,8 +40,9 @@ roles = {'ALICE': ['MANUFACTURER', 'ELECTRONICS', 'SUPERVISOR'],
 
 input = {'actors': actors, 'roles': roles}
 
-response = requests.post('http://127.0.0.1:8888/certification', json = input)
+response = requests.post('https://127.0.0.1:8888/certification', json = input, cert=(client_cert, client_key), verify=server_cert)
 ```
+
 
 ## Method: POST /certification/readpublickey/
 
@@ -55,13 +64,21 @@ This method is used to read the public keys of actors involved in a given proces
 
 ```python
 import requests 
+import ssl
+server_cert = '../Keys/api.crt'
+client_cert = '../Keys/client.crt'
+client_key = '../Keys/client.key'
+
+
+context = ssl.create_default_context(ssl.Purpose.SERVER_AUTH, cafile=server_cert)
+context.load_cert_chain(certfile=client_cert, keyfile=client_key)
 
 actors = ['ALICE', 'BOB']
 
 input = {'actors': actors}
 
-response = requests.post('http://127.0.0.1:8888/certification/readpublickey',
-    json = input)
+response = requests.post('https://127.0.0.1:8888/certification/readpublickey',
+    json = input, cert=(client_cert, client_key), verify=server_cert)
 
 ```
 
@@ -80,9 +97,18 @@ This method is used to read the public key of the SKM (Secure Key Manager). It d
 
 ```python
 import requests 
+import ssl
+server_cert = '../Keys/api.crt'
+client_cert = '../Keys/client.crt'
+client_key = '../Keys/client.key'
 
-response = requests.post('http://127.0.0.1:8888/certification/skmpublickey')
+
+context = ssl.create_default_context(ssl.Purpose.SERVER_AUTH, cafile=server_cert)
+context.load_cert_chain(certfile=client_cert, keyfile=client_key)
+
+response = requests.post('https://127.0.0.1:8888/certification/skmpublickey', cert=(client_cert, client_key), verify=server_cert)
 ```
+
 
 ## Method: POST /certification/attributecertification/
 
@@ -105,14 +131,23 @@ This method is used to certify the attributes of actors involved in a given proc
 
 ```python
 import requests 
+import ssl
+server_cert = '../Keys/api.crt'
+client_cert = '../Keys/client.crt'
+client_key = '../Keys/client.key'
+
+
+context = ssl.create_default_context(ssl.Purpose.SERVER_AUTH, cafile=server_cert)
+context.load_cert_chain(certfile=client_cert, keyfile=client_key)
+
 
 roles = {'ALICE': ['MANUFACTURER', 'ELECTRONICS', 'SUPERVISOR'],
     'BOB': ['SUPPLIER', 'ELECTRONICS']}
 
 input = {'roles': roles}
 
-response = requests.post('http://127.0.0.1:8888/certification/attributecertification',
-    json = input)
+response = requests.post('https://127.0.0.1:8888/certification/attributecertification',
+    json = input, cert=(client_cert, client_key), verify=server_cert)
 ```
 
 
