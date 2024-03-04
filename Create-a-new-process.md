@@ -10,7 +10,16 @@ It is necessary to define a list with the names of the actors, remember that the
 In addition to a list of strings with the actors involved, a dictionary must be defined and it associates the roles assigned to the actors involved. Each actor can have multiple roles, and each role can be assigned multiple times.
 These two data structures will have to be inserted in a dictionary, with 'actors' and 'roles' as keys respectively, and given as input as in the following example during the request to the api server.
 ```python
-    import requests 
+    import requests
+    import ssl
+
+    server_cert = '../Keys/api.crt'
+    client_cert = '../Keys/client.crt'
+    client_key = '../Keys/client.key'
+
+
+    context = ssl.create_default_context(ssl.Purpose.SERVER_AUTH, cafile=server_cert)
+    context.load_cert_chain(certfile=client_cert, keyfile=client_key)
 
     actors = ['MANUFACTURER', 'SUPPLIER1', 'SUPPLIER2']
     roles = {'MANUFACTURER': ['MANUFACTURER'],
@@ -19,12 +28,13 @@ These two data structures will have to be inserted in a dictionary, with 'actors
 
     input = {'actors': actors, 'roles': roles}
 
-    response = requests.post('http://127.0.0.1:8888/certification', json = input)
+    response = requests.post('https://127.0.0.1:8888/certification', json = input,  cert=(client_cert, client_key), verify=server_cert)
 
 ```
 
 The response of the request made to the server consists of the generated process instance id.
 Using the library in the example it can be accessed with the following line of code:
+
 ```python
     response.text
 ```
@@ -37,13 +47,23 @@ Using the method in the example it is possible to ask to server to read the keys
 It is necessary to construct a list with the names of the actors, and then a insert the list into a dictionary with the key 'actors', as described above. This dictionary is used as input like in the example.
 ```python
     import requests 
+    import ssl
+
+    server_cert = '../Keys/api.crt'
+    client_cert = '../Keys/client.crt'
+    client_key = '../Keys/client.key'
+
+
+    context = ssl.create_default_context(ssl.Purpose.SERVER_AUTH, cafile=server_cert)
+    context.load_cert_chain(certfile=client_cert, keyfile=client_key)
+
 
     actors = ['MANUFACTURER', 'SUPPLIER1', 'SUPPLIER2']
 
     input = {'actors': actors}
 
-    response = requests.post('http://127.0.0.1:8888/certification/readpublickey',
-        json = input)
+    response = requests.post('https://127.0.0.1:8888/certification/readpublickey',
+        json = input,  cert=(client_cert, client_key), verify=server_cert)
 
 ```
 
@@ -54,8 +74,16 @@ This method does not need any input.
 
 ```python
     import requests 
+    import ssl
 
-    response = requests.post('http://127.0.0.1:8888/certification/skmpublickey')
+    server_cert = '../Keys/api.crt'
+    client_cert = '../Keys/client.crt'
+    client_key = '../Keys/client.key'
+
+
+    context = ssl.create_default_context(ssl.Purpose.SERVER_AUTH, cafile=server_cert)
+    context.load_cert_chain(certfile=client_cert, keyfile=client_key)
+    response = requests.post('https://127.0.0.1:8888/certification/skmpublickey',  cert=(client_cert, client_key), verify=server_cert)
 
 ```
 
@@ -66,6 +94,15 @@ This dictionary will have to be inserted in a dictionary, with 'roles' as key, a
 
 ```python
     import requests 
+    import ssl
+
+    server_cert = '../Keys/api.crt'
+    client_cert = '../Keys/client.crt'
+    client_key = '../Keys/client.key'
+
+
+    context = ssl.create_default_context(ssl.Purpose.SERVER_AUTH, cafile=server_cert)
+    context.load_cert_chain(certfile=client_cert, keyfile=client_key)
 
     roles = {'MANUFACTURER': ['MANUFACTURER'],
         'SUPPLIER1': ['SUPPLIER', 'ELECTRONICS'],
@@ -73,8 +110,8 @@ This dictionary will have to be inserted in a dictionary, with 'roles' as key, a
 
     input = {'roles': roles}
 
-    response = requests.post('http://127.0.0.1:8888/certification/attributecertification',
-        json = input)
+    response = requests.post('https://127.0.0.1:8888/certification/attributecertification',
+        json = input,  cert=(client_cert, client_key), verify=server_cert)
 
 ```
 
