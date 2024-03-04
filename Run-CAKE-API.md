@@ -7,7 +7,13 @@ CAKE also has an API to manage its interaction, this section describes its struc
 
 ### Requirement
 You need to install flask to run the API server on your machine. 
-Open the terminal and run `pip install flask`.
+Open the terminal and run `pip install flask` and `pip install flask-cors` 
+
+You need to open your terminal on path `architecture/Keys and using this command line generate a new ca certificate:
+```bash
+openssl req -new -newkey rsa:2048 -days 365 -nodes -x509 -keyout api.key -out api.crt
+```
+Assign the value `127.0.0.1` as _Common Name_.
 
 ### Initialization
 The database resetting and the deployment of the contract cannot be done using the API, you have to open your terminal and run in 'CAKE-Algorand/architecture' `sh resetDB.sh` and `sh deploy.sh`.
