@@ -19,15 +19,23 @@ The following example is an instance of a message to be ciphered.
 ### Handshake
 To make an handshake it is necessary to build a dictionary with the process instance id corresponding to the key 'process_id', and to send a post request to 'dataOwner/handshake'.
 Note that the process instance id is the only value given as input from now on as an `int`.
+
 ```python
     import requests 
+    server_cert = '../Keys/api.crt'
+    client_cert = '../Keys/client.crt'
+    client_key = '../Keys/client.key'
+
+
+    context = ssl.create_default_context(ssl.Purpose.SERVER_AUTH, cafile=server_cert)
+    context.load_cert_chain(certfile=client_cert, keyfile=client_key)
 
     process_instance_id = 1234567890 #Process id generated after the attribute certification
     
     input = {'process_id' : process_instance_id}
 
-    response = requests.post('http://127.0.0.1:8888/dataOwner/handshake',
-        json = input)
+    response = requests.post('https://127.0.0.1:8888/dataOwner/handshake',
+        json = input, cert=(client_cert, client_key), verify=server_cert)
 ```
 
 ### Cipher
@@ -36,11 +44,19 @@ You have to build a dictionary, with the described information associated with t
 - `'process_id'` : the process_id showed at the end of attribute certification
 - `'entries'` : a list in which each element is a group of entries of the message to be encrypted which will be associated with the same privacy. These groups are represented by a list of strings, where the strings are associated with the keys of the json file.
 - `'policy'` : a list of strings containing a logical expression for each group of entries. In the logical expression it is possible to specify the associated process instance id and the roles of who has the right to read the associated entry.
-The correct formatting can be seen in the next code example.
+ The correct formatting can be seen in the next code example.
 - `'message'` : a string generated from reading the json file containing the message to cipher
 
 ```python
-    import requests 
+    import requests
+    import ssl
+    server_cert = '../Keys/api.crt'
+    client_cert = '../Keys/client.crt'
+    client_key = '../Keys/client.key'
+
+
+    context = ssl.create_default_context(ssl.Purpose.SERVER_AUTH, cafile=server_cert)
+    context.load_cert_chain(certfile=client_cert, keyfile=client_key)
 
     process_instance_id = 1234567890 #Process id generated after the attribute certification
     
@@ -61,8 +77,8 @@ The correct formatting can be seen in the next code example.
         'policy' : policy, 
         'message': message_to_send}
 
-    response = requests.post('http://127.0.0.1:8888/dataOwner/cipher',
-        json = input)
+    response = requests.post('https://127.0.0.1:8888/dataOwner/cipher',
+        json = input,  cert=(client_cert, client_key), verify=server_cert)
 ```
 At the end of this operation it is important to take note of the slice_id and message_id values generated and displayed on the terminal where the sdm server runs.
 
