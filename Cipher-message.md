@@ -22,6 +22,7 @@ Note that the process instance id is the only value given as input from now on a
 
 ```python
     import requests 
+    import ssl
     server_cert = '../Keys/api.crt'
     client_cert = '../Keys/client.crt'
     client_key = '../Keys/client.key'
